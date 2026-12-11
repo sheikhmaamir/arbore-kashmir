@@ -1,0 +1,58 @@
+/* ---------- Season toggle (summer / winter) ---------- */
+:root{--season-ease:cubic-bezier(.65,0,.35,1)}
+html[data-season=winter]{--ink:#1c3038}
+body,.closing,.button,.header.scrolled,.header.scrolled .header-book{transition:background-color .9s var(--season-ease),color .9s var(--season-ease),border-color .9s var(--season-ease)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.hero .season-layer{transition:opacity 1.4s var(--season-ease)}
+.hero .season-layer.season-hidden{opacity:0!important}
+
+.snowfall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.6s var(--season-ease)}
+.snowfall.on{opacity:1}
+html[data-season=winter] .hero-shade{background:linear-gradient(0deg,#07131aa8,transparent 67%),linear-gradient(180deg,#07131a80,transparent 38%)}
+
+.season-toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#0a1a1440;border:1px solid #ffffff66;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;flex:none}
+.season-toggle button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:118px;min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:none;color:inherit;font-size:12px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;transition:color .6s var(--season-ease)}
+.season-toggle button[aria-pressed=true]{color:var(--ink)}
+.season-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.season-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#f8f6f0;box-shadow:0 2px 10px #0003;transform:translateX(calc(var(--slot,0) * 100%));transition:transform .7s var(--season-ease),background-color .7s}
+.season-toggle button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.header-left{display:flex;align-items:center;gap:26px}
+.header-season button{min-width:96px;min-height:38px;padding:7px 13px;font-size:11px;letter-spacing:1.4px}
+.header.scrolled .header-season{background:#233c3110;border-color:#233c3140;color:var(--ink)}
+.header.scrolled .header-season .season-thumb{background:var(--ink)}
+.header.scrolled .header-season button[aria-pressed=true]{color:var(--paper)}
+.hero-season{margin-right:auto}
+.hero-season button{min-width:150px;min-height:54px;font-size:13px;letter-spacing:2.4px}
+.hero-bottom{gap:28px}
+@media(max-width:1100px){.header-season button{min-width:44px;padding:7px 11px}.header-season button{font-size:0;letter-spacing:0;gap:0}.header-season svg{width:17px;height:17px}}
+@media(max-width:760px){.header-left{gap:10px}.hero-bottom{flex-direction:column;align-items:center;gap:16px}.hero-season{margin:0}.hero-season button{min-width:132px;min-height:48px;font-size:12px}.hero-content{bottom:calc(22% + 44px)}}
+[data-season-text]{transition:opacity .38s ease,filter .38s ease}
+[data-season-text].season-swap{opacity:0;filter:blur(4px)}
+
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
+
+/* ---------- Guest reviews ---------- */
+.reviews{padding-top:110px;padding-bottom:110px}
+.reviews-top{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.reviews-score{display:flex;align-items:center;gap:34px;justify-self:end}
+.reviews-score .laurel{font:400 15px/1.25 var(--sans);text-align:center;letter-spacing:.2px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.reviews-score .laurel svg{width:26px;height:44px;fill:none;stroke:var(--ink);stroke-width:1.3}
+.reviews-score .laurel svg:last-child{transform:scaleX(-1)}
+.reviews-score .figure{text-align:center}
+.reviews-score .figure strong{display:block;font:400 54px/1 var(--serif);color:var(--ink)}
+.reviews-score .figure span{font-size:11px;letter-spacing:1.8px;color:var(--muted)}
+.reviews-score .divider{width:1px;height:58px;background:var(--line)}
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:64px}
+.highlights>div{padding:30px 26px 30px 0}
+.highlights>div+div{padding-left:26px;border-left:1px solid var(--line)}
+.highlights h3{font-size:25px;line-height:1.15;margin-bottom:10px;color:var(--ink)}
+.highlights p{font-size:14px;line-height:1.6}
+.review-list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{margin:0;background:#fff;border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:18px}
+.review blockquote{margin:0;font:400 21px/1.45 var(--serif);color:var(--ink)}
+.review-by{margin-top:auto;font-size:12px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}
+.review-by strong{color:var(--ink);font-weight:600;letter-spacing:1.6px;margin-right:8px}
+.reviews-more{margin-top:40px}
+@media(max-width:1050px){.highlights{grid-template-columns:1fr 1fr}.highlights>div:nth-child(3){padding-left:0;border-left:0}.highlights>div:nth-child(n+3){border-top:1px solid var(--line)}.review-list{grid-template-columns:1fr 1fr}.reviews-top{grid-template-columns:1fr}.reviews-score{justify-self:start}}
+@media(max-width:760px){.reviews{padding-top:70px;padding-bottom:70px}.highlights{grid-template-columns:1fr}.highlights>div,.highlights>div+div{padding:22px 0;border-left:0}.highlights>div+div{border-top:1px solid var(--line)}.review-list{grid-template-columns:1fr}.reviews-score{gap:20px;flex-wrap:wrap}.reviews-score .figure strong{font-size:44px}}
