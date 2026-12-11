@@ -7,7 +7,7 @@
  const originalText=lead?lead.textContent:'';
  if(lead)lead.replaceChildren(...originalText.split(' ').flatMap((word,index)=>{const span=document.createElement('span');span.className='scrub-word';span.textContent=word;return index?[document.createTextNode(' '),span]:[span];}));
  const words=lead?[...lead.querySelectorAll('.scrub-word')]:[];
- const revealElements=[...document.querySelectorAll('.statement,.space-tile,.intro-heading,.intro-copy,.home-facts>div,.section-heading,.space-tabs,.space-layout,.reviews-top,.highlights,.review,.amenity-grid>div,.comforts>.text-link,.location>div,.good-to-know>div,.closing>.eyebrow,.closing>h2,.closing>.button,.footer-top')];
+ const revealElements=[...document.querySelectorAll('.statement,.intro-note,.space-tile,.intro-heading,.intro-copy,.home-facts>div,.section-heading,.space-tabs,.space-layout,.reviews-top,.highlights,.review,.amenity-grid>div,.comforts>.text-link,.location>div,.good-to-know>div,.closing>.eyebrow,.closing>h2,.closing>.button,.footer-top')];
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -25px 0px'});
  revealElements.forEach((el,index)=>{el.dataset.reveal='';if(el.parentElement.classList.contains('amenity-grid')||el.parentElement.classList.contains('home-facts'))el.style.setProperty('--reveal-delay',(index%4)*75+'ms');observer.observe(el);});
  const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));let scheduled=false,activeScene=-1;

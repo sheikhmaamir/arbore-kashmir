@@ -19,7 +19,10 @@ const ARBORE_SEASONS = {
    eyebrow: 'A PRIVATE HOME. A KASHMIRI SOUL.',
    tagline: 'Make yourself <em>at home.</em>',
    cue: 'A SLOWER WAY TO STAY',
-   closing: 'Come for the place.<br><em>Stay for the feeling.</em>'
+   closing: 'Come for the place.<br><em>Stay for the feeling.</em>',
+   introKicker: 'NASEEM BAGH · SRINAGAR',
+   introTitle: 'Long days on the lawn, <em>tea under the deodars</em>, and Dal Lake a ten-minute walk away.',
+   introBody: 'Arboré is a private Kashmiri home with four bedrooms, a garden, a quiet library and a traditional hamam. Come with family or friends and have the whole house to yourselves.'
   },
   photos: [
    { src: '0b3b7475-ce14-4804-9091-6c8c729e382c.jpg', caption: 'Arboré across the lawn', hero: true, focus: 'center 30%', mobileFocus: '45% center' },
@@ -41,7 +44,10 @@ const ARBORE_SEASONS = {
    eyebrow: 'SNOW OUTSIDE. WARMTH WITHIN.',
    tagline: 'Come in <em>from the cold.</em>',
    cue: 'A QUIETER SEASON IN KASHMIR',
-   closing: 'Snow on the pines.<br><em>Warmth inside.</em>'
+   closing: 'Snow on the pines.<br><em>Warmth inside.</em>',
+   introKicker: 'WINTER IN SRINAGAR',
+   introTitle: 'Snow on the deodars, <em>warmth in every room</em>, and a quiet city all to yourselves.',
+   introBody: 'Heating throughout, a traditional Kashmiri hamam to warm up in, and breakfast included each morning. Come with family or friends and have the whole house to yourselves.'
   },
   photos: [
    { src: 'images/winter/garden-snow-night.jpg', caption: 'Winter · The garden under fresh snow', hero: true, focus: '72% 46%', mobileFocus: '72% 50%' }
