@@ -10,10 +10,10 @@
   const nights=(Date.parse(departure.value)-Date.parse(arrival.value))/86400000;
   summary.textContent=Number.isFinite(nights)&&nights>0?nights+' '+(nights===1?'night':'nights')+' · Your own private home':'Your next chapter starts here.';
  }
- document.querySelectorAll('[data-reserve]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();if(menu.open)menu.close();arrival.value=checkIn.value;departure.value=checkOut.value;refreshStay();reservation.showModal();}));
+ document.querySelectorAll('[data-reserve]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();if(menu.open)menu.close();if(checkIn){arrival.value=checkIn.value;departure.value=checkOut.value;}refreshStay();reservation.showModal();}));
  arrival.addEventListener('change',()=>{if(departure.value&&departure.value<=arrival.value)departure.value='';refreshStay();});
  departure.addEventListener('change',refreshStay);
- document.querySelector('#reservation-form').addEventListener('submit',event=>{refreshStay();if(!departure.validity.valid){event.preventDefault();departure.reportValidity();}else{checkIn.value=arrival.value;checkOut.value=departure.value;}});
+ document.querySelector('#reservation-form').addEventListener('submit',event=>{refreshStay();if(!departure.validity.valid){event.preventDefault();departure.reportValidity();}else if(checkIn){checkIn.value=arrival.value;checkOut.value=departure.value;}});
  const pair={living:8,bedrooms:4,kitchen:6,garden:2,library:1};
  document.querySelectorAll('[data-space]').forEach(button=>button.addEventListener('click',()=>{const i=pair[button.dataset.space],image=document.querySelector('#space-detail-image');image.src=imageBase+photos[i][0]+'?im_w=720';image.alt=photos[i][1];const photoButton=document.querySelector('#space-detail-photo');photoButton.dataset.openGallery=String(i);photoButton.setAttribute('aria-label','Enlarge photograph: '+photos[i][1]);}));
  const thumbs=document.querySelector('#gallery-thumbnails');

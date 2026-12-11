@@ -83,3 +83,23 @@
 .button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 #edit-request{margin-top:10px}
 @media(max-width:760px){.booking-fields{grid-template-columns:1fr}}
+
+/* ---------- Minimal top bar over the photo ---------- */
+:root{--maroon:#8a2a27}
+.menu-trigger>span:last-child{display:none}
+.header:not(.scrolled){box-shadow:none}
+.header:not(.scrolled) .wordmark{opacity:0;pointer-events:none}
+.header .wordmark{transition:opacity .5s}
+.header .header-book,.header:not(.scrolled) .header-book,.header.scrolled .header-book{background:var(--maroon);color:#fff;border-color:var(--maroon);min-width:132px;min-height:54px}
+.header .header-book:hover{background:#6f1f1d;border-color:#6f1f1d;color:#fff}
+.mobile-book .button{background:var(--maroon);border-color:var(--maroon)}
+
+/* ---------- Hero: everything at the bottom ---------- */
+.hero-content{top:auto!important;bottom:128px!important;left:5%;right:5%;width:90%}
+.hero h1{margin:18px auto 14px}
+.hero-content>p:not(.eyebrow){font-size:clamp(24px,2.4vw,36px)}
+.hero-bottom{left:0;right:0;bottom:40px;justify-content:center}
+.hero-season{margin:0}
+.hero-shade{background:linear-gradient(0deg,#06140ed0,#06140e40 45%,transparent 70%),linear-gradient(180deg,#06140e55,transparent 22%)}
+html[data-season=winter] .hero-shade{background:linear-gradient(0deg,#07131ad8,#07131a40 45%,transparent 70%),linear-gradient(180deg,#07131a66,transparent 22%)}
+.spaces-grid{border-top:4px solid var(--paper)}

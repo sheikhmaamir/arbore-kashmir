@@ -25,14 +25,14 @@ const ARBORE_HOST = {
  if (ARBORE_HOST.whatsapp) document.querySelectorAll('[data-contact-host]').forEach(a => { a.href = waLink('Hello ' + ARBORE_HOST.name + ', I have a question about staying at Arboré.'); });
 
  /* Booking bar → opens the booking panel with the same dates and guests. */
- $('#booking-form').addEventListener('submit', e => {
+ if ($('#booking-form')) $('#booking-form').addEventListener('submit', e => {
   e.preventDefault(); e.stopImmediatePropagation();
   const opener = document.querySelector('.header-book[data-reserve]');
   opener.click();
   $('#res-guests').value = $('#guests').value;
   ($('#arrival').value ? ($('#departure').value ? $('#res-name') : $('#departure')) : $('#arrival')).focus();
  }, true);
- document.querySelectorAll('[data-reserve]').forEach(a => a.addEventListener('click', () => { showStep(false); err.textContent = ''; $('#res-guests').value = $('#guests').value; }));
+ document.querySelectorAll('[data-reserve]').forEach(a => a.addEventListener('click', () => { showStep(false); err.textContent = ''; if ($('#guests')) $('#res-guests').value = $('#guests').value; }));
 
  form.addEventListener('submit', e => {
   e.preventDefault();
